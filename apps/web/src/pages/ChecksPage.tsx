@@ -54,8 +54,8 @@ export function ChecksPage() {
         text={`${overview.cases.length} заготовленных разговоров с ботом. Нейросеть-проверяющий сверяет каждый ответ с ожиданием и объясняет вердикт.`}
       />
 
-      <Card className="flex flex-wrap items-center gap-x-10 gap-y-6 rounded-2xl p-6">
-        <div className="flex flex-[1_1_380px] flex-col gap-1.5">
+      <Card className="flex flex-wrap items-center gap-x-8 gap-y-6 rounded-2xl p-6">
+        <div className="flex flex-[1_1_300px] flex-col gap-1.5">
           {summaryRun ? (
             <>
               <div className={`text-[34px] font-bold ${allPassed ? 'text-green-700' : 'text-red-700'}`}>
@@ -74,14 +74,14 @@ export function ChecksPage() {
           )}
         </div>
 
-        <div className="flex flex-[1_1_380px] flex-col gap-3">
+        <div className="flex flex-[1.6_1_480px] flex-col gap-3">
           <div className="text-[13px] font-semibold text-slate-500">Модель для прогона</div>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid gap-2 sm:grid-cols-3">
             {models.map((m) => (
               <button
                 key={m.id}
                 onClick={() => setPicked(m.id)}
-                className={`min-h-14 cursor-pointer rounded-[10px] px-4 py-2 text-left text-[15px] font-semibold ${
+                className={`min-h-14 cursor-pointer rounded-[10px] px-3 py-2 text-left text-[15px] font-semibold ${
                   m.id === model?.id ? 'border-2 border-blue-600 bg-blue-50 text-blue-700' : 'border border-slate-300 bg-white text-slate-800'
                 }`}
               >
