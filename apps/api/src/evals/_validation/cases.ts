@@ -18,6 +18,7 @@ export const evalCaseSchema = z.object({
       productId: z.string(),
       quantity: z.number().int().positive().optional(),
       phone: z.string().optional(),
+      name: z.string().optional(),
       note: z.enum(['none', 'out_of_stock', 'shortage']).optional(),
     })
     .nullable()

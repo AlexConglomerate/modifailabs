@@ -17,3 +17,6 @@ docs/
 .DS_Store
 *.log
 .vite/
+
+# migrator snapshot of the e2e test database
+apps/api/migrations/.snapshot-shop_test.json

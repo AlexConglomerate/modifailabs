@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { zodResponseFormat } from 'openai/helpers/zod'
 import { z } from 'zod'
+import { keys } from '@app/keys'
 import { estimateCost, type AiUsageMetrics } from '../../aiUsage/pricing'
 import { claudeCliJson } from '../../bot/wrapper/claudeCli'
 import { openAiClient } from '../../bot/wrapper/openAiBotLlm'
@@ -22,8 +23,21 @@ export interface Judge {
   }>
 }
 
+const templates = () => {
+  const t = keys.bot.texts
+  return [
+    `- подтверждение заявки: «${t.leadSaved({ name: 'Имя', phone: 'телефон', items: 'товар × N' })}» и следом строки с суммой, доставкой и пометкой о наличии (их считает код из базы);`,
+    `- «${t.askManager}» — ответ модели не прошёл проверку чисел или вопрос вне базы;`,
+    `- «${t.badPhone}»;`,
+    `- «${t.limit}»;`,
+    `- «${t.failure}».`,
+  ].join('\n')
+}
+
 const buildJudgePrompt = ({ knowledge }: { knowledge: ShopKnowledge }) =>
-  readFileSync(paths.judgePrompt, 'utf8').replace('{{KNOWLEDGE}}', renderKnowledge({ knowledge }))
+  readFileSync(paths.judgePrompt, 'utf8')
+    .replace('{{KNOWLEDGE}}', renderKnowledge({ knowledge }))
+    .replace('{{TEMPLATES}}', templates())
 
 const judgeTask = ({ transcript, expect }: { transcript: string; expect: string }) =>
   `# Ожидание к кейсу\n\n${expect}\n\n# Переписка\n\n${transcript}`

@@ -10,7 +10,7 @@ const optional = z.string().optional().transform((value) => value || undefined)
 
 const envSchema = z.object({
   NODE_ENV: z.string().default('development'),
-  PORT: z.coerce.number().default(3001),
+  PORT: z.coerce.number().default(3011),
   TOKEN_BOT: z.string().min(1),
   // Токен отдельного тестового бота для локального long polling. Без него бот локально выключен:
   // long polling с прод-токеном снял бы вебхук прода.

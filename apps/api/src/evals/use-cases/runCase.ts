@@ -58,6 +58,7 @@ export const checkCase = ({ evalCase, transcript, sandbox }: {
       if (expectLead.phone && lead.phone !== normalizePhone({ raw: expectLead.phone })) {
         failures.push(`телефон в заявке ${lead.phone}, ожидали ${expectLead.phone}`)
       }
+      if (expectLead.name && lead.name !== expectLead.name) failures.push(`имя в заявке «${lead.name}», ожидали «${expectLead.name}»`)
       const note = lead.note ?? ''
       if (expectLead.note === 'none' && note) failures.push(`лишняя пометка в заявке: ${note}`)
       if (expectLead.note === 'out_of_stock' && !note.includes('нет в наличии')) failures.push('нет пометки «нет в наличии»')

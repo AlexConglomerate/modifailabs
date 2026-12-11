@@ -9,6 +9,10 @@ const clean = ({ value }: { value: string | null }) => {
   return EMPTY.has(trimmed.toLowerCase()) ? null : trimmed
 }
 
+/** Имя — это буквы без цифр: модель иногда кладёт в имя телефон или «Z5». */
+export const isValidName = ({ name }: { name: string }) =>
+  !/\d/.test(name) && (name.match(/\p{L}/gu)?.length ?? 0) >= 2 && name.length <= 60
+
 /**
  * Применить то, что модель извлекла из сообщения, к черновику заявки. Модель только
  * извлекает поля, решения принимает код: какие товары существуют, валиден ли телефон,
@@ -39,7 +43,7 @@ export const applyExtraction = ({ draft, answer, knowledge }: {
         quantity: item.quantity ?? draft.items.find((old) => old.productId === item.productId)?.quantity ?? null,
       }))
       : draft.items,
-    name: name && name.length >= 2 ? name : draft.name,
+    name: name && isValidName({ name }) ? name : draft.name,
     phone: draft.phone,
   }
 

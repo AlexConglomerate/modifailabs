@@ -26,8 +26,15 @@ export class EvalRunRepoQuery {
     return rows.reduce((acc, row) => acc + row.costUsd, 0)
   }
 
-  /** Последний завершённый прогон этой модели на OpenAI — по нему оценивается следующий. */
-  lastDoneRun({ model }: { model: string }) {
-    return this.em.findOne(EvalRun, { model, provider: 'openai', status: 'done' }, { orderBy: { startedAt: 'desc' } })
+  /**
+   * Последний полный прогон этой модели с платным судьёй — по нему оценивается следующий.
+   * Неполные (CLI с --case) и с судьёй по подписке не годятся: занизили бы оценку.
+   */
+  lastFullRun({ model, judgeModel, total }: { model: string; judgeModel: string; total: number }) {
+    return this.em.findOne(
+      EvalRun,
+      { model, judgeModel, provider: 'openai', status: 'done', total: { $gte: total } },
+      { orderBy: { startedAt: 'desc' } },
+    )
   }
 }

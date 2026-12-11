@@ -46,8 +46,8 @@ export class EvalBudget {
   }
 
   async estimate({ model }: { model: string }) {
-    const last = await this.query.lastDoneRun({ model })
-    if (last && last.total > 0) return last.costUsd
+    const last = await this.query.lastFullRun({ model, judgeModel: keys.ai.models.judge, total: loadEvalCases().length })
+    if (last) return last.costUsd
     return keys.evals.fallbackRunUsd[model] ?? keys.evals.fallbackRunUsdDefault
   }
 }
