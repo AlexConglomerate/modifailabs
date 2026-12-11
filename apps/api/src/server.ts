@@ -38,7 +38,10 @@ server.listen(env.PORT, async () => {
     logger.info({}, 'telegram webhook set')
   } else {
     await bot.api.deleteWebhook()
-    void bot.start({ allowed_updates: ['message'] })
+    // Ошибка polling (например, 409: этот же токен уже опрашивает другой процесс) не роняет сайт.
+    bot.start({ allowed_updates: ['message'] }).catch((error: unknown) => {
+      logger.error({ err: error }, 'Telegram polling stopped: is another local copy of the bot running?')
+    })
   }
 })
 
