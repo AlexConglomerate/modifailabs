@@ -14,7 +14,7 @@ await new EvalRunRepository(orm.em.fork()).failStaleRuns()
 // Прод — вебхук (входящий апдейт будит уснувший сервис, при деплое нет двух long polling).
 // Локально — long polling, только с отдельным токеном тестового бота.
 const token = isProd ? env.TOKEN_BOT : env.TOKEN_BOT_DEV
-const siteUrl = env.RENDER_EXTERNAL_URL ?? 'http://localhost:5173'
+const siteUrl = env.RENDER_EXTERNAL_URL ?? `http://localhost:${env.PORT}`
 const bot = token ? createTelegramBot({ token, orm }) : null
 if (bot) telegramRuntime.setChannel({ notifier: new TelegramChannel(bot.api, siteUrl) })
 
