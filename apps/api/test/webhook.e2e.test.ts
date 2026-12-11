@@ -7,7 +7,6 @@ import { RPCLink } from '@orpc/client/fetch'
 import type { RouterClient } from '@orpc/server'
 import { keys } from '@app/keys'
 import { ormConfig } from '../mikro-orm.config'
-import { env } from '../src/env'
 import { initOrm } from '../src/db'
 import { createHttpServer } from '../src/app'
 import { createTelegramBot } from '../src/telegram/telegramBot'
@@ -18,7 +17,9 @@ import { scriptedLlm } from './fakeLlm'
 // Сквозной тест через HTTP: вебхук Telegram с secret_token → «хочу Z5» → имя → телефон →
 // заявка видна через oRPC-список заявок, канал менеджера получил пост. Telegram API подменён
 // трансформером grammY, модель — заглушкой, БД — настоящий Postgres (отдельная база *_test).
-const testDbUrl = env.DATABASE_URL.replace(/\/[^/?]+(\?|$)/, '/shop_test$1')
+// Всегда локальный docker-Postgres: тест не должен трогать базу из DATABASE_URL (она может быть продовой).
+const adminDbUrl = process.env.TEST_DATABASE_ADMIN_URL ?? 'postgres://shop:shop@localhost:5433/shop'
+const testDbUrl = adminDbUrl.replace(/\/[^/?]+(\?|$)/, '/shop_test$1')
 const secret = 'test-secret'
 
 let orm: MikroORM
@@ -46,7 +47,7 @@ const postUpdate = ({ body, token = secret }: { body: unknown; token?: string })
   })
 
 beforeAll(async () => {
-  const admin = await MikroORM.init(ormConfig())
+  const admin = await MikroORM.init(ormConfig({ clientUrl: adminDbUrl }))
   await admin.em.getConnection().execute('create database shop_test').catch(() => undefined)
   await admin.close()
 

@@ -1,3 +1,4 @@
+import { botUrl } from '../botUrl'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { keys } from '@app/keys'
@@ -31,7 +32,7 @@ export function LeadsPage() {
           <p className="mb-3.5 mt-0 text-[15px] text-slate-600">
             Заявок пока нет. Напишите боту „хочу купить Z5“ — заявка появится здесь сама
           </p>
-          <LinkButton href={keys.telegram.botUrl}>Открыть бота в Telegram</LinkButton>
+          <LinkButton href={botUrl()}>Открыть бота в Telegram</LinkButton>
         </Card>
       )}
 

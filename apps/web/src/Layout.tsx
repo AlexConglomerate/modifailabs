@@ -1,3 +1,4 @@
+import { botUrl } from './botUrl'
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { keys } from '@app/keys'
@@ -54,7 +55,7 @@ export function Layout() {
             </Link>
           </nav>
           <div className="ml-auto flex gap-5 text-sm font-medium">
-            <a href={keys.telegram.botUrl} target="_blank" rel="noreferrer" className="text-blue-700 no-underline">
+            <a href={botUrl()} target="_blank" rel="noreferrer" className="text-blue-700 no-underline">
               Открыть бота →
             </a>
             {keys.telegram.channelUrl && (

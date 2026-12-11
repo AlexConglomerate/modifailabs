@@ -13,14 +13,17 @@ export interface EvalModelOption {
 }
 
 const botUsername = 'modifailabs_bot'
-// @ канала менеджера. Пока канала нет — пустая строка: посты не шлются (пишется в лог),
-// ссылка «Канал менеджера →» на сайте скрыта.
-const channelUsername = ''
+// Тестовый бот для локального запуска (TOKEN_BOT_DEV, long polling): на localhost сайт ведёт на него.
+const devBotUsername = 'modifailabs_dev_bot'
+// @ канала менеджера (оба бота — его админы). Пустая строка = посты только в лог, ссылка скрыта.
+const channelUsername = 'modifailabs_test_task'
 
 export const keys = {
   telegram: {
     botUsername,
     botUrl: `https://t.me/${botUsername}`,
+    devBotUsername,
+    devBotUrl: `https://t.me/${devBotUsername}`,
     channelUsername,
     channelChatId: channelUsername ? `@${channelUsername}` : '',
     channelUrl: channelUsername ? `https://t.me/${channelUsername}` : '',

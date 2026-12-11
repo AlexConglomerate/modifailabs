@@ -39,7 +39,7 @@ pnpm build && pnpm start           # сайт и api на http://localhost:3011
 # или для разработки: pnpm dev     # api на 3011 + vite на 5173
 ```
 
-Миграции применяются при старте. Telegram-бот локально выключен, пока в `.env` не задан `TOKEN_BOT_DEV` — токен отдельного тестового бота. С ним бот работает через long polling. С прод-токеном локальный long polling снял бы вебхук прода.
+Миграции применяются при старте. Локально бот работает через long polling на тестовом боте @modifailabs_dev_bot (`TOKEN_BOT_DEV`): с прод-токеном локальный long polling снял бы вебхук прода. Без `TOKEN_BOT_DEV` бот локально выключен, сайт и проверки работают. Ссылка «Открыть бота →» на localhost ведёт на тестового бота. Посты идут в тот же канал менеджера — оба бота его админы.
 
 ## Проверки
 
@@ -66,20 +66,22 @@ pnpm test     # vitest: проверка чисел, доставка, теле�
   - Build: `pnpm install && pnpm build`.
   - Start: `pnpm start`.
   - Node 22 (`.nvmrc`). Не ставить `NODE_ENV=production` на сборке: vite — devDependency.
-- **Render Postgres Free** → `DATABASE_URL` (Internal URL). Бесплатная база живёт 30 дней, бэкапов нет.
+- **База** — Postgres на своём VPS (строка подключения в `DATABASE_URL`). Подойдёт и Render Postgres: с адресом `*.render.com` TLS включается сам.
 - Переменные окружения:
   - `TOKEN_BOT`;
   - `TOKEN_OPEN_AI`;
   - `DATABASE_URL`;
-  - `TELEGRAM_WEBHOOK_SECRET` (любая длинная случайная строка: буквы, цифры, `_`, `-`).
+  - `TELEGRAM_WEBHOOK_SECRET` (любая длинная случайная строка: `openssl rand -hex 32`).
+
+  `TOKEN_BOT_DEV` на Render не задавать.
 
   `RENDER_EXTERNAL_URL` Render задаёт сам: по ней api при старте ставит вебхук `<url>/telegram/webhook`.
 - **Тариф Free засыпает** после 15 минут без входящего трафика. Нужен пингер `GET /health` раз в 10–14 минут, не ровно в 15.
 
 ### Ручные шаги
 
-1. **Жёсткий лимит проекта в кабинете OpenAI** (Settings → Limits). Он страхует поверх лимитов бота из `keys.limits`.
-2. **Канал менеджера.** Создать публичный канал и добавить бота админом с правом публиковать. Вписать @ канала в `keys.telegram.channelUsername` (`packages/keys/src/index.ts`). Пока там пусто, посты пишутся только в лог, ссылка на канал на сайте скрыта.
+1. **Канал менеджера** — @modifailabs_test_task (`keys.telegram.channelUsername`). Оба бота должны быть его админами с правом публиковать.
+2. Необязательно: жёсткий лимит проекта в кабинете OpenAI (Settings → Limits) поверх лимитов в коде (`keys.limits`).
 3. После деплоя запустить один прогон с прод-сайта, чтобы на `/checks` был итог.
 
 ## Где что менять

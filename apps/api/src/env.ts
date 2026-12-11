@@ -16,7 +16,8 @@ const envSchema = z.object({
   // long polling с прод-токеном снял бы вебхук прода.
   TOKEN_BOT_DEV: optional,
   TOKEN_OPEN_AI: z.string().min(1),
-  DATABASE_URL: z.string().default('postgres://shop:shop@localhost:5433/shop'),
+  // Пусто → локальный Postgres из docker-compose.
+  DATABASE_URL: z.string().optional().transform((value) => value || 'postgres://shop:shop@localhost:5433/shop'),
   // Проверка, что вебхук зовёт именно Telegram (заголовок X-Telegram-Bot-Api-Secret-Token).
   TELEGRAM_WEBHOOK_SECRET: optional,
   // Публичный адрес сервиса на Render (встроенная переменная Render).
