@@ -60,7 +60,7 @@ export function LeadsPage() {
                     </td>
                     <td className="px-4 py-3.5">{l.itemsText}</td>
                     <td className="px-4 py-3.5 text-slate-600">{l.summary}<Note note={l.note} /></td>
-                    <td className="whitespace-nowrap px-4 py-3.5"><DialogLink chatId={l.chatId} /></td>
+                    <td className="whitespace-nowrap px-4 py-3.5"><DialogLink chatId={l.chatId} at={l.createdAt} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -78,7 +78,7 @@ export function LeadsPage() {
                 <a href={`tel:${l.phone.replace(/[^\d+]/g, '')}`} className="text-blue-700 no-underline">{l.phone}</a>
                 <div>{l.itemsText}</div>
                 <div className="text-sm text-slate-600">{l.summary}<Note note={l.note} /></div>
-                <DialogLink chatId={l.chatId} />
+                <DialogLink chatId={l.chatId} at={l.createdAt} />
               </Card>
             ))}
           </div>

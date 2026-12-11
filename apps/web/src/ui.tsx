@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -48,8 +48,13 @@ export const LinkButton = ({ href, children }: { href: string; children: ReactNo
   </a>
 )
 
-export const DialogLink = ({ chatId, children = 'Диалог →' }: { chatId: string; children?: ReactNode }) => (
-  <Link to="/dialogs/$id" params={{ id: chatId }} className="text-sm font-medium text-blue-700 no-underline hover:text-blue-900">
+/** at — момент события (заявки, обращения): диалог откроется на разговоре, в котором оно случилось. */
+export const DialogLink = ({ chatId, at, children = 'Диалог →' }: { chatId: string; at?: Date; children?: ReactNode }) => (
+  <Link
+    to="/dialogs/$id"
+    params={{ id: chatId }}
+    search={at ? { at: at.toISOString() } : {}}
+    className="text-sm font-medium text-blue-700 no-underline hover:text-blue-900">
     {children}
   </Link>
 )
@@ -62,8 +67,16 @@ export type ChatMessage = {
   detail?: string | null
 }
 
-/** Переписка пузырями: клиент слева, бот справа, события по центру. */
-export function Chat({ messages }: { messages: ChatMessage[] }) {
+/**
+ * Переписка пузырями: клиент слева, бот справа, события по центру.
+ * anchor — индекс сообщения, к которому прокрутить страницу при открытии.
+ */
+export function Chat({ messages, anchor }: { messages: ChatMessage[]; anchor?: number }) {
+  const anchorRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    anchorRef.current?.scrollIntoView({ block: 'start' })
+  }, [anchor])
+
   return (
     <div className="flex flex-col gap-2.5">
       {messages.map((m, i) => {
@@ -76,7 +89,8 @@ export function Chat({ messages }: { messages: ChatMessage[] }) {
           return (
             <div
               key={i}
-              className={`self-center rounded-full border px-3 py-1 text-[13px] font-semibold ${style}`}
+              ref={i === anchor ? anchorRef : undefined}
+              className={`scroll-mt-4 self-center rounded-full border px-3 py-1 text-[13px] font-semibold ${style}`}
             >
               {m.text}
             </div>
@@ -86,7 +100,8 @@ export function Chat({ messages }: { messages: ChatMessage[] }) {
         return (
           <div
             key={i}
-            className={`max-w-[80%] whitespace-pre-wrap px-3.5 py-2.5 text-[15px] ${
+            ref={i === anchor ? anchorRef : undefined}
+            className={`scroll-mt-4 max-w-[80%] whitespace-pre-wrap px-3.5 py-2.5 text-[15px] ${
               client ? 'self-start rounded-[14px_14px_14px_4px] bg-slate-100' : 'self-end rounded-[14px_14px_4px_14px] bg-blue-100'
             }`}
           >

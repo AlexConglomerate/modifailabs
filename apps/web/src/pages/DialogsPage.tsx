@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useParams } from '@tanstack/react-router'
+import { Link, useParams, useSearch } from '@tanstack/react-router'
 import { formatKgs } from '@app/keys'
 import { orpc } from '../orpc'
 import { Card, Chat, PageTitle, Pill, formatWhen, pillStyle } from '../ui'
@@ -46,7 +46,19 @@ export function DialogsPage() {
   )
 }
 
+/**
+ * Индекс /start, с которого начался разговор, где случилось событие в момент at.
+ * Нет at или разговор не перезапускали — undefined: диалог открывается с начала.
+ */
+const restartBefore = ({ messages, at }: { messages: { role: string; text: string; createdAt: Date }[]; at?: string }) => {
+  if (!at) return undefined
+  const time = new Date(at).getTime()
+  const index = messages.findLastIndex((m) => m.role === 'client' && m.text === '/start' && m.createdAt.getTime() <= time)
+  return index > 0 ? index : undefined
+}
+
 function Conversation({ id }: { id: string }) {
+  const { at } = useSearch({ strict: false }) as { at?: string }
   const { data, error } = useQuery(orpc.dialogGet.queryOptions({ input: { id } }))
   if (error) return <Card className="p-5 text-red-700">Диалог не найден</Card>
   if (!data) return <Card className="p-5 text-slate-500">Загрузка…</Card>
@@ -64,6 +76,7 @@ function Conversation({ id }: { id: string }) {
         </div>
       </div>
       <Chat
+        anchor={restartBefore({ messages, at })}
         messages={messages.map((m) => ({
           role: m.role,
           text: m.text,

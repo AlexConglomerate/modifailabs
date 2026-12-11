@@ -19,7 +19,13 @@ const routeTree = rootRoute.addChildren([
       typeof search.run === 'string' ? { run: search.run } : {},
   }),
   createRoute({ getParentRoute: () => rootRoute, path: '/dialogs', component: DialogsPage }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/dialogs/$id', component: DialogsPage }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/dialogs/$id',
+    component: DialogsPage,
+    validateSearch: (search: Record<string, unknown>): { at?: string } =>
+      typeof search.at === 'string' ? { at: search.at } : {},
+  }),
   createRoute({ getParentRoute: () => rootRoute, path: '/products', component: ProductsPage }),
 ])
 

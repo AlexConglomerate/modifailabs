@@ -41,7 +41,7 @@ export function ManagerPage() {
               <div className="text-[15px]"><span className="text-slate-500">Клиент:</span> «{item.quote}»</div>
               <div className="text-[15px]"><span className="text-slate-500">Бот:</span> «{item.botReply}»</div>
               {item.detail && <div className="text-sm text-amber-700">{item.detail}</div>}
-              <DialogLink chatId={item.chatId}>Открыть диалог →</DialogLink>
+              <DialogLink chatId={item.chatId} at={item.createdAt}>Открыть диалог →</DialogLink>
             </Card>
           )
         })}
