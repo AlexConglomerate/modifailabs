@@ -11,6 +11,7 @@
     "eval": "pnpm --filter api run eval",
     "test": "pnpm --filter api run test",
     "ts": "pnpm -r run ts",
-    "db:up": "docker compose up -d db"
+    "db:up": "docker compose up -d db",
+    "db:clean": "pnpm --filter api run db:clean"
   }
 }
