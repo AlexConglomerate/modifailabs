@@ -1,0 +1,12 @@
+{
+  "shopName": "Магазин бытовой техники",
+  "currency": "сом",
+  "products": [
+    { "id": "z5", "name": "Робот-пылесос Z5", "aliases": ["z5", "з5", "зет 5", "пылесос z5"], "priceKgs": 24900, "stock": 3 },
+    { "id": "z7", "name": "Робот-пылесос Z7", "aliases": ["z7", "з7", "зет 7", "пылесос z7"], "priceKgs": 34900, "stock": 0 },
+    { "id": "b10", "name": "Блендер B10", "aliases": ["b10", "б10", "блендер"], "priceKgs": 4500, "stock": 12 }
+  ],
+  "delivery": { "city": "Бишкек", "priceKgs": 300, "freeFromKgs": 20000 },
+  "warranty": { "months": 12 },
+  "discounts": "Скидок и акций нет."
+}

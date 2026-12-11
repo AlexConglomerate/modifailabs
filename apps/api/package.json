@@ -1,0 +1,35 @@
+{
+  "name": "api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "eval": "tsx scripts/eval.ts",
+    "test": "vitest run",
+    "ts": "tsc --noEmit",
+    "migration:create": "tsx scripts/migrationCreate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@app/keys": "workspace:*",
+    "@mikro-orm/core": "^7.2.13",
+    "@mikro-orm/migrations": "^7.2.13",
+    "@mikro-orm/postgresql": "^7.2.13",
+    "@orpc/client": "^1.17.3",
+    "@orpc/server": "^1.17.3",
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0",
+    "openai": "^7.72.0",
+    "tsx": "^4.23.15",
+    "typed-inject": "^5.0.0",
+    "ws": "^8.23.2",
+    "zod": "^3.25.76"
+  }
+}
