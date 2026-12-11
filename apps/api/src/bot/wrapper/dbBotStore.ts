@@ -22,7 +22,11 @@ export class DbBotStore implements BotStore {
     const chat = await this.em.findOneOrFail(Chat, { id: chatId })
     const recent = await this.em.find(
       Message,
-      { chatId, role: { $in: ['client', 'bot'] } },
+      {
+        chatId,
+        role: { $in: ['client', 'bot'] },
+        ...(chat.contextResetAt ? { createdAt: { $gte: chat.contextResetAt } } : {}),
+      },
       { orderBy: { createdAt: 'desc' }, limit: historyLimit },
     )
     return {
@@ -36,6 +40,13 @@ export class DbBotStore implements BotStore {
   async saveDraft({ chatId, draft }: Parameters<BotStore['saveDraft']>[0]) {
     const chat = await this.em.findOneOrFail(Chat, { id: chatId })
     chat.draft = draft
+    await this.em.flush()
+  }
+
+  async resetContext({ chatId }: Parameters<BotStore['resetContext']>[0]) {
+    const chat = await this.em.findOneOrFail(Chat, { id: chatId })
+    chat.draft = emptyDraft()
+    chat.contextResetAt = new Date()
     await this.em.flush()
   }
 

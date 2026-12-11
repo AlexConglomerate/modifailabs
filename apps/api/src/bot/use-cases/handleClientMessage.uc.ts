@@ -48,7 +48,7 @@ export class HandleClientMessageUseCase {
   ) {}
 
   async execute({ chatId, input }: { chatId: string; input: ClientInput }): Promise<HandleResult> {
-    if (input.kind === 'start') return this.templateReply({ chatId, clientText: '/start', reply: texts.start })
+    if (input.kind === 'start') return this.restart({ chatId })
     if (input.kind === 'non_text') {
       return this.templateReply({ chatId, clientText: '[не текст]', reply: texts.onlyText })
     }
@@ -133,6 +133,21 @@ export class HandleClientMessageUseCase {
       await this.escalate({ chatId, who: context.displayName, messageId: saved.id, reason: escalation, clientText: text, reply, detail: replacedDetail })
     }
     return { reply, leadId: null, escalation, replaced, limited: false, usage }
+  }
+
+  /**
+   * /start — разговор с чистого листа: черновик заявки пуст, прошлые сообщения не идут в модель.
+   * Переписка остаётся в БД; если до этого что-то было — в диалоге видна граница.
+   */
+  private async restart({ chatId }: { chatId: string }) {
+    const before = await this.store.loadContext({ chatId, historyLimit: 1 })
+    await this.store.resetContext({ chatId })
+    await this.store.addMessage({ chatId, message: { role: 'client', text: '/start' } })
+    if (before.history.length || before.draft.active) {
+      await this.store.addMessage({ chatId, message: { role: 'event', text: 'разговор начат заново' } })
+    }
+    await this.store.addMessage({ chatId, message: { role: 'bot', text: texts.start } })
+    return { reply: texts.start, leadId: null, escalation: null, replaced: false, limited: false, usage: null } satisfies HandleResult
   }
 
   private async templateReply({ chatId, clientText, reply }: { chatId: string; clientText: string; reply: string }) {

@@ -29,6 +29,10 @@ server.listen(env.PORT, async () => {
     logger.warn({}, 'Telegram bot is off locally: set TOKEN_BOT_DEV to run a test bot with long polling')
     return
   }
+  // Меню команд в Telegram: так сброс разговора находится без README.
+  await bot.api
+    .setMyCommands([{ command: 'start', description: keys.bot.texts.startCommand }])
+    .catch((error) => logger.warn({ error }, 'telegram setMyCommands failed'))
   if (isProd) {
     await bot.api.setWebhook(`${env.RENDER_EXTERNAL_URL}${keys.telegram.webhookPath}`, {
       secret_token: env.TELEGRAM_WEBHOOK_SECRET,

@@ -53,6 +53,9 @@ export function Layout() {
             <Link to="/dialogs" activeProps={activeClass} className={navClass}>
               Диалоги
             </Link>
+            <Link to="/products" activeProps={activeClass} className={navClass}>
+              Товары
+            </Link>
           </nav>
           <div className="ml-auto flex gap-5 text-sm font-medium">
             <a href={botUrl()} target="_blank" rel="noreferrer" className="text-blue-700 no-underline">

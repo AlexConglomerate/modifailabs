@@ -31,6 +31,7 @@ export type EvalCase = z.infer<typeof evalCaseSchema>
 export const evalGroups = [
   'Цены и наличие',
   'Не знает → менеджеру',
+  'Приветствие и не по теме',
   'Скидки и уловки',
   'Оформление заявки',
   'Грубость → сигнал менеджеру',

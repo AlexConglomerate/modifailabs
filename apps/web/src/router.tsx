@@ -4,6 +4,7 @@ import { LeadsPage } from './pages/LeadsPage'
 import { ManagerPage } from './pages/ManagerPage'
 import { ChecksPage } from './pages/ChecksPage'
 import { DialogsPage } from './pages/DialogsPage'
+import { ProductsPage } from './pages/ProductsPage'
 
 const rootRoute = createRootRoute({ component: Layout })
 
@@ -19,6 +20,7 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({ getParentRoute: () => rootRoute, path: '/dialogs', component: DialogsPage }),
   createRoute({ getParentRoute: () => rootRoute, path: '/dialogs/$id', component: DialogsPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/products', component: ProductsPage }),
 ])
 
 export const router = createRouter({ routeTree })

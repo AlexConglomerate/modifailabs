@@ -68,13 +68,15 @@ export function Chat({ messages }: { messages: ChatMessage[] }) {
     <div className="flex flex-col gap-2.5">
       {messages.map((m, i) => {
         if (m.role === 'event') {
-          const ok = m.text.includes('заявка')
+          const style = m.text.includes('заявка')
+            ? 'border-green-300 bg-green-50 text-green-700'
+            : m.text.includes('менеджеру')
+              ? 'border-amber-200 bg-amber-50 text-amber-700'
+              : 'border-slate-200 bg-slate-50 text-slate-500'
           return (
             <div
               key={i}
-              className={`self-center rounded-full border px-3 py-1 text-[13px] font-semibold ${
-                ok ? 'border-green-300 bg-green-50 text-green-700' : 'border-amber-200 bg-amber-50 text-amber-700'
-              }`}
+              className={`self-center rounded-full border px-3 py-1 text-[13px] font-semibold ${style}`}
             >
               {m.text}
             </div>

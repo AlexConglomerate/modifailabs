@@ -48,6 +48,8 @@ export interface UsageToday {
 export interface BotStore {
   loadContext(args: { chatId: string; historyLimit: number }): Promise<ChatContext>
   saveDraft(args: { chatId: string; draft: LeadDraft }): Promise<void>
+  /** Начать разговор заново: черновик пуст, в историю для модели идут только новые сообщения. */
+  resetContext(args: { chatId: string }): Promise<void>
   addMessage(args: { chatId: string; message: SavedMessage }): Promise<{ id: string }>
   createLead(args: {
     chatId: string

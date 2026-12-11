@@ -11,11 +11,14 @@ export class SandboxBotStore implements BotStore {
   events: SandboxEvents = { leads: [], managerItems: [], channelPosts: [] }
   usages: AiUsageMetrics[] = []
   private counter = 0
+  /** С какого элемента transcript начинается история для модели (после /start). */
+  private resetAt = 0
 
   constructor(private today: UsageToday = { clientMessages: 0, chatUsd: 0, botUsd: 0 }) {}
 
   async loadContext({ historyLimit }: { chatId: string; historyLimit: number }) {
     const history = this.transcript
+      .slice(this.resetAt)
       .filter((turn) => turn.role !== 'event')
       .slice(-historyLimit)
       .map((turn) => ({ role: turn.role as 'client' | 'bot', text: turn.text }))
@@ -24,6 +27,11 @@ export class SandboxBotStore implements BotStore {
 
   async saveDraft({ draft }: { chatId: string; draft: LeadDraft }) {
     this.draft = draft
+  }
+
+  async resetContext() {
+    this.draft = emptyDraft()
+    this.resetAt = this.transcript.length
   }
 
   async addMessage({ message }: Parameters<BotStore['addMessage']>[0]) {
